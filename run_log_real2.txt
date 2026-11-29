@@ -1,0 +1,30 @@
+1. 加载 Kaggle CareerCon 2019 10通道IMU时序数据...
+   数据源: Kaggle CareerCon 2019 官方真实数据集 (X_train.csv + y_train.csv) | 张量形状: (3810, 128, 10)
+2. 执行步骤一：四元数单位模长归一化与瞬态冲击噪点抑制...
+   四元数归一化修复点数: 0 | 瞬态异常尖峰抑制: 15409 处
+3. 执行步骤二与步骤三：欧拉角解耦、合成模长重构与90维时频域特征提取...
+   候选时频特征池维度: (3810, 90)
+4. 执行步骤四：互信息 (MI) + 递归特征消除 (RFE) 联合约减 (90维 -> 20维)...
+   Top-10 核心特征: ['acc_Y_diff1', 'acc_Z_diff1', 'norm_lin_acc_diff1', 'acc_Z_std', 'ori_X_mean', 'ori_W_mean', 'acc_Z_ptp', 'norm_lin_acc_std', 'euler_pitch_diff1', 'norm_lin_acc_ptp']
+5. 执行步骤五：PCA 主成分分析与二维流形状态可视化...
+  File "D:\Anaconda\Lib\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "D:\Anaconda\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   前 3 个主成分累计方差贡献率达 93.48%
+6. 执行步骤六：按采集会话分段划分训练/测试集（80%/20%，覆盖全部9类材质）并训练对比模型...
+7. 绘制专利说明书 5 张高清附图...
+
+=== Kaggle CareerCon 2019 方案实验对比汇总 ===
+  线性基线 (原始10通道均值)                | 准确率:  31.06% | 宏F1:  13.97% | 抖振率: 31.51%
+  MLP (原始10通道均值)                 | 准确率:  67.17% | 宏F1:  57.92% | 抖振率: 43.97%
+  MLP (时频融合精简20维)                | 准确率:  78.16% | 宏F1:  71.95% | 抖振率: 33.42%
+  XGBoost/GBDT (时频融合精简20维)       | 准确率:  82.07% | 宏F1:  76.05% | 抖振率: 28.22%
+全部数据与专利附图已生成完毕！

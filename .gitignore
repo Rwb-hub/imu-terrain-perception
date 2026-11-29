@@ -1,0 +1,25 @@
+# Large raw datasets (download from Kaggle CareerCon 2019)
+career-con-2019.zip
+X_train.csv
+y_train.csv
+
+# Course report documents & templates (excluded from open-source repo)
+*.doc
+*.docx
+*.pdf
+
+# Temporary / duplicate / local reference files
+code_artifact.txt
+开源网址.txt
+run_log.txt
+
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
